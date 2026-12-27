@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing</title>
+<style>
+:root { --bg: #eef2f7; --card: #fff; --text: #14213d; --accent: #2447d8; --on-accent: #fff; --mark: #ffd23f; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #101828; --card: #1b2740; --text: #e8eefc; --accent: #9db2ff; --on-accent: #101828; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 3rem 1rem; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); text-align: center; }
+.billing { display: flex; justify-content: center; align-items: center; gap: .75rem; flex-wrap: wrap; }
+
+/* Toggle switch */
+.switch { width: 56px; height: 30px; padding: 3px; border: 0; border-radius: 999px; background: #7b879c; cursor: pointer; }
+.switch span { display: block; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .25s; }
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"] span { transform: translateX(26px); }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1.5rem; max-width: 960px; margin: 2.5rem auto; }
+.card { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 2.5rem 1.5rem 1.5rem;
+  background: var(--card); border: 2px solid transparent; border-radius: 14px; transition: transform .3s, box-shadow .3s, border-color .3s; }
+.card:hover, .card:focus-within { transform: translateY(-8px); border-color: var(--accent); box-shadow: 0 16px 32px #0003; }
+.featured { border-color: var(--accent); }
+.ribbon { position: absolute; top: 22px; right: -38px; width: 150px; transform: rotate(45deg); background: var(--mark); color: #14213d; font-size: .75rem; font-weight: 700; padding: 4px 0; }
+.price { font-size: 3rem; font-weight: 700; margin: .5rem 0 0; }
+ul { list-style: none; padding: 0; line-height: 2; flex: 1; }
+.card button { padding: .75rem; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<h1>Choose your plan</h1>
+<div class="billing">
+  <span>Monthly</span>
+  <button class="switch" id="toggle" role="switch" aria-checked="false" aria-label="Yearly billing"><span></span></button>
+  <span>Yearly (2 months free)</span>
+</div>
+
+<main class="cards">
+  <article class="card">
+    <h2>Starter</h2>
+    <p class="price" data-monthly="9" data-yearly="90">$9</p>
+    <small class="period">per month</small>
+    <ul><li>3 projects</li><li>5 GB storage</li><li>Email support</li></ul>
+    <button>Choose Starter</button>
+  </article>
+  <article class="card featured">
+    <div class="ribbon">Popular</div>
+    <h2>Pro</h2>
+    <p class="price" data-monthly="19" data-yearly="190">$19</p>
+    <small class="period">per month</small>
+    <ul><li>20 projects</li><li>50 GB storage</li><li>Priority support</li></ul>
+    <button>Choose Pro</button>
+  </article>
+  <article class="card">
+    <div class="ribbon">Best Value</div>
+    <h2>Business</h2>
+    <p class="price" data-monthly="49" data-yearly="490">$49</p>
+    <small class="period">per month</small>
+    <ul><li>Unlimited projects</li><li>500 GB storage</li><li>Dedicated support</li></ul>
+    <button>Choose Business</button>
+  </article>
+</main>
+
+<script>
+const toggle = document.getElementById('toggle');
+
+toggle.addEventListener('click', () => {
+  const yearly = toggle.getAttribute('aria-checked') !== 'true';
+  toggle.setAttribute('aria-checked', yearly);
+
+  document.querySelectorAll('.price').forEach(price => {
+    price.textContent = '$' + (yearly ? price.dataset.yearly : price.dataset.monthly);
+  });
+  document.querySelectorAll('.period').forEach(period => {
+    period.textContent = yearly ? 'per year' : 'per month';
+  });
+});
+</script>
+</body>
+</html>
